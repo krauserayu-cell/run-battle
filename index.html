@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="東勢國小向日葵班大亂鬥">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#191222">
+<meta name="description" content="東勢國小五年乙班向日葵班專屬！單人挑戰或教室大屏雙人對戰／合作競速，把調皮作業小怪、三大怪人與魔鬼教頭全部打飛！">
+<meta property="og:title" content="東勢國小・向日葵班大亂鬥">
+<meta property="og:description" content="繞操場跑三圈！化身小睿睿、小晴、呈呈、東勢小武，支援教室大屏雙人對戰與合作競速！">
+<meta property="og:type" content="website">
+<meta property="og:image" content="img/og_preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="東勢國小・向日葵班大亂鬥">
+<meta name="twitter:description" content="繞操場跑三圈！支援教室大屏雙人對戰與合作競速！">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="img/icon-180.png">
+<link rel="apple-touch-icon" sizes="512x512" href="img/icon-512.png">
+<title>東勢國小・向日葵班大亂鬥</title>
+<style>
+html,body{margin:0;height:100%;background:#120c1c;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;font-family:"DFPZongYiW5-B5","DFZongYiW5-B5","GenYoGothic TW TTF Bold","Microsoft JhengHei","PingFang TC",sans-serif}
+#wrap{position:absolute;left:50%;top:50%;width:540px;height:960px;transform-origin:50% 50%;overflow:hidden;background:#120c1c}
+#cv{position:absolute;left:0;top:0;width:540px;height:960px;background:#120c1c}
+#wrap,#wrap *{touch-action:none}
+#resBody,#resBody *{touch-action:pan-y}
+.scr{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;color:#fff;text-align:center;z-index:5}
+.scr.on{display:flex}
+#title{background:linear-gradient(#120c1c55,#2a1636aa 55%,#5a1d10dd)}
+#title h1,.btn,.rb,.school-badge,.p-badge,.mode-btn{font-family:"DFPZongYiW9-B5","DFZongYiW9-B5","GenYoGothic TW TTF Heavy","Microsoft JhengHei",sans-serif}
+
+.school-badge{
+  background:linear-gradient(180deg,#ffd23f,#ff8a00);
+  color:#2a0a06;
+  font-size:24px;
+  padding:6px 24px;
+  border:4px solid #2a0a06;
+  border-radius:999px;
+  box-shadow:0 5px 0 #2a0a06,0 8px 16px #0008;
+  transform:rotate(-4deg);
+  margin-bottom:10px;
+  letter-spacing:2px;
+}
+
+#title h1{position:relative;font-size:90px;font-weight:normal;line-height:1.06;margin:0 0 6px;letter-spacing:0;transform:rotate(-5deg);animation:tpop .7s cubic-bezier(.2,1.6,.4,1) both;filter:drop-shadow(0 0 18px #ffb02088)}
+#title h1 .o,#title h1 .w,#title h1 .f{display:block;white-space:nowrap}
+#title h1 .o{color:#2a0a06;-webkit-text-stroke:24px #2a0a06;text-shadow:0 8px 0 #2a0a06,0 16px 0 #2a0a06,0 20px 14px #000a}
+#title h1 .w{position:absolute;inset:0;color:#fff;-webkit-text-stroke:10px #fff}
+#title h1 .f{position:absolute;inset:0;color:transparent}
+#title h1 .f .r1{background:linear-gradient(#fffde8 0%,#ffe866 40%,#ffb020 70%,#ff7a00 100%);-webkit-background-clip:text;background-clip:text}
+#title h1 .f .row2{background:linear-gradient(#fff1f1 0%,#ff8a7a 35%,#ff2d3d 70%,#b3001b 100%);-webkit-background-clip:text;background-clip:text}
+#title h1 .row2{font-size:1.25em;display:inline-block}
+#title h1 .r1{display:inline-block}
+#title .spark{position:absolute;color:#fff6a8;font-size:42px;text-shadow:0 0 10px #ffd23f,0 0 2px #2a0a06;animation:tw 1.2s infinite alternate}
+@keyframes tw{from{transform:scale(.6) rotate(0);opacity:.5}to{transform:scale(1.15) rotate(30deg);opacity:1}}
+@keyframes tpop{0%{transform:rotate(-5deg) scale(.3);opacity:0}100%{transform:rotate(-5deg) scale(1);opacity:1}}
+
+#title .sub{font-size:20px;line-height:1.5;margin:12px 20px 16px;color:#ffe9c7;text-shadow:0 2px 3px #000}
+.btn{font:inherit;font-size:28px;font-weight:normal;padding:12px 34px;border:4px solid #2a0a06;border-radius:18px;background:#e53935;color:#fff;cursor:pointer;box-shadow:0 6px 0 #2a0a06;margin:6px;text-shadow:2px 0 0 #2a0a06,-2px 0 0 #2a0a06,0 2px 0 #2a0a06,0 -2px 0 #2a0a06,0 4px 0 #2a0a06}
+.btn:active{transform:translateY(4px);box-shadow:0 2px 0 #2a0a06}
+.btn.g{background:#2e9d4f}.btn.b{background:#1e6fd6}.btn.p{background:#d81b60}.btn.o{background:#ef6c00}
+.title-btns{display:flex;flex-direction:column;align-items:center;gap:4px;width:100%}
+.title-btns .btn{width:390px;max-width:88%;padding:12px 20px}
+.title-btns .btn small{display:block;font-size:14px;opacity:.92;margin-top:2px;text-shadow:0 1px 2px #000}
+#title .keys{margin:14px 20px 0;font-size:15px;line-height:1.65;color:#ffe9c7;background:#0009;padding:10px 16px;border-radius:12px;border:2px solid #fff3}
+
+#select{background:linear-gradient(#1c1030f0,#120c1cf8);justify-content:flex-start;padding-top:22px}
+.pop{font-family:"DFPZongYiW9-B5","DFZongYiW9-B5","GenYoGothic TW TTF Heavy","Microsoft JhengHei",sans-serif;font-weight:normal;background:linear-gradient(#fffbe0 10%,#ffd23f 45%,#ff8a1f 90%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:0;text-shadow:none;
+ filter:drop-shadow(2px 0 0 #2a0a06) drop-shadow(-2px 0 0 #2a0a06) drop-shadow(0 2px 0 #2a0a06) drop-shadow(0 -2px 0 #2a0a06) drop-shadow(0 4px 0 #b3261e)}
+.pop.big{filter:drop-shadow(3px 0 0 #2a0a06) drop-shadow(-3px 0 0 #2a0a06) drop-shadow(0 3px 0 #2a0a06) drop-shadow(0 -3px 0 #2a0a06) drop-shadow(0 6px 0 #b3261e)}
+#select h2{font-size:40px;margin:0 0 8px;display:inline-block;transform:rotate(-2deg)}
+#modeBar{display:none;gap:12px;margin:4px 0 12px;justify-content:center;align-items:center}
+#modeBar.on{display:flex}
+.mode-btn{font-size:20px;padding:8px 20px;border:3px solid #2a0a06;border-radius:14px;background:#ffffff1a;color:#ddd;cursor:pointer;box-shadow:0 4px 0 #2a0a06}
+.mode-btn.on{background:linear-gradient(180deg,#ffd23f,#ff8a00);color:#2a0a06;transform:scale(1.04)}
+#selPanels{display:flex;gap:18px;width:100%;justify-content:center;align-items:flex-start;padding:0 14px;box-sizing:border-box}
+.sel-panel{flex:1;max-width:512px}
+.p-badge{display:inline-block;font-size:22px;padding:4px 18px;border-radius:999px;border:3px solid #2a0a06;margin-bottom:8px;box-shadow:0 3px 0 #2a0a06}
+.p-badge.p1{background:#29b6f6;color:#120c1c}
+.p-badge.p2{background:#ff70a6;color:#120c1c}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff1;border:4px solid #fff3;border-radius:18px;padding:8px 8px 10px;cursor:pointer;transition:transform .12s}
+.card.sel{transform:scale(1.03);border-color:#ffd23f;background:#ffd23f26}
+.card.sel1{transform:scale(1.03);border-color:#4fc3f7;background:#4fc3f72b}
+.card.sel2{transform:scale(1.03);border-color:#ff70a6;background:#ff70a62b}
+.card img{width:106px;height:106px;border-radius:14px;background:#0006;border:3px solid #2a0a06;object-fit:cover}
+.card .nm{font-size:26px;margin:4px 0 4px;display:inline-block}
+.card .mv{font-size:14px;font-weight:normal;text-align:left;line-height:1.48;color:#fff;text-shadow:0 1px 2px #000}
+.card .mv b{font-weight:normal;color:#7fe0ff}.card .mv i{font-style:normal;font-weight:normal;color:#ff9ad5}
+
+#result{background:#000c}
+#result h2{font-size:50px;margin:0;display:inline-block}
+#resBody{font-size:19px;line-height:1.5;margin:12px 16px 16px;background:#0009;padding:12px 18px;border-radius:14px;max-height:560px;overflow:auto;max-width:92%}
+#resBody table{border-collapse:collapse;margin:0 auto}#resBody td{padding:2px 10px}
+#resBody tr.me{color:#ffd23f}
+#resBody tr.p1{color:#7fe0ff}
+#resBody tr.p2{color:#ff9ad5}
+.duel-box{display:flex;gap:16px;justify-content:center;margin-bottom:14px;flex-wrap:wrap}
+.duel-card{min-width:210px;padding:10px 16px;border-radius:14px;border:3px solid #fff4;background:#1a1026dd;text-align:left}
+.duel-card.p1{border-color:#4fc3f7}
+.duel-card.p2{border-color:#ff70a6}
+.duel-card .dt{font-size:22px;margin-bottom:4px;font-weight:bold}
+
+/* ================= 教室大屏純大按鈕操控 ================= */
+#ctl{position:absolute;inset:0;pointer-events:none;display:none;z-index:3}
+#ctl.on{display:block}
+.pad{position:absolute;top:0;bottom:0;width:540px;pointer-events:none}
+#pad0{left:0}
+#pad1{left:760px;display:none}
+#wrap.two #pad1{display:block}
+
+.rb{
+  position:absolute;
+  border-radius:24px;
+  border:4px solid #2a0a06;
+  color:#fff;
+  font-weight:normal;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-shadow:0 2px 3px #000;
+  pointer-events:auto;
+  box-shadow:0 6px 0 #2a0a06,0 8px 14px #0006;
+  font-size:22px;
+  line-height:1.1;
+  opacity:.92;
+}
+.rb small{font-size:14px;opacity:.92;margin-top:2px}
+.rb.on{transform:translateY(4px);box-shadow:0 2px 0 #2a0a06;opacity:1}
+
+/* 左下：左移、右移大按鈕 */
+.b-left{left:14px;bottom:24px;width:116px;height:118px;background:radial-gradient(circle at 35% 25%,#ffe082,#f59e0b 68%,#c77700);font-size:24px}
+.b-right{left:140px;bottom:24px;width:116px;height:118px;background:radial-gradient(circle at 35% 25%,#ffe082,#f59e0b 68%,#c77700);font-size:24px}
+/* 右下上方：衝刺、絕招 */
+.b-dash{right:138px;bottom:154px;width:106px;height:92px;background:radial-gradient(circle at 35% 25%,#7fd6ff,#1976d2);font-size:21px}
+.b-sp{right:14px;bottom:154px;width:114px;height:92px;background:radial-gradient(circle at 35% 25%,#ff9be0,#c2187a);font-size:21px}
+.b-sp.full{animation:pul .5s infinite alternate}
+@keyframes pul{to{box-shadow:0 6px 0 #2a0a06,0 0 24px 8px #ff4fa3}}
+/* 右下最底：超大打擊按鈕 */
+.b-atk{right:14px;bottom:24px;width:230px;height:118px;background:radial-gradient(circle at 35% 25%,#ff7a6b,#d32f2f);font-size:32px;letter-spacing:2px}
+
+#tops{position:absolute;right:10px;top:10px;display:flex;gap:6px;pointer-events:auto;z-index:4}
+#wrap.two #tops{right:auto;left:50%;transform:translateX(-50%);top:14px;gap:14px}
+#wrap.two #selPanels{gap:56px}
+#tops div{width:46px;height:42px;border-radius:10px;background:#000b;border:2px solid #2a0a06;color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+
+#pause{background:#000a;z-index:6}
+#load{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;color:#fff;font-size:34px;background:#120c1c;z-index:9}
+#ldBar{width:400px;height:34px;box-sizing:border-box;border:6px solid #2a0a06;border-radius:8px;background:#3b2a4d;box-shadow:0 0 0 4px #fff,0 8px 0 4px #0006;overflow:hidden}
+#ldFill{display:block;width:0;height:100%;background:#ffc42e repeating-linear-gradient(115deg,#ffc42e 0 16px,#ff8a1f 16px 32px);background-size:35.3px 100%;animation:ldmove .5s linear infinite;transition:width .25s}
+#ldTip{font-size:20px;color:#cbbfe0;min-height:26px}
+#ldRetry{font-size:26px}
+@keyframes ldmove{to{background-position:35.3px 0}}
+
+#quizBar{display:flex;gap:8px;margin:2px 0 10px;justify-content:center;align-items:center;flex-wrap:wrap}
+.q-btn{font-family:"DFPZongYiW9-B5","DFZongYiW9-B5","GenYoGothic TW TTF Heavy","Microsoft JhengHei",sans-serif;font-size:17px;padding:6px 16px;border:3px solid #2a0a06;border-radius:12px;background:#ffffff1a;color:#ddd;cursor:pointer;box-shadow:0 3px 0 #2a0a06}
+.q-btn.on{background:linear-gradient(180deg,#7fe0ff,#1e88e5);color:#120c1c;transform:scale(1.04)}
+.q-btn.off.on{background:linear-gradient(180deg,#cfd8dc,#90a4ae);color:#120c1c}
+
+/* ================= 2選1快問快答卡片（每側獨立） ================= */
+.qbox{
+  position:absolute;
+  left:18px;
+  right:18px;
+  top:290px;
+  background:rgba(20,12,34,.95);
+  border:5px solid #ffd23f;
+  border-radius:22px;
+  padding:14px 16px 16px;
+  box-shadow:0 10px 0 #2a0a06,0 14px 28px #000b;
+  color:#fff;
+  text-align:center;
+  display:none;
+  pointer-events:auto;
+  z-index:6;
+  animation:qpop .18s cubic-bezier(.2,1.6,.4,1) both;
+}
+.qbox.on{display:block}
+.qbox.sp{border-color:#ff80c8}
+.qbox.ko{border-color:#4fc3f7}
+@keyframes qpop{from{transform:scale(.75);opacity:0}to{transform:scale(1);opacity:1}}
+.qhead{font-family:"DFPZongYiW9-B5","DFZongYiW9-B5","GenYoGothic TW TTF Heavy","Microsoft JhengHei",sans-serif;font-size:21px;color:#ffd23f;margin-bottom:6px;text-shadow:0 2px 2px #000}
+.qbox.sp .qhead{color:#ff9be0}
+.qbox.ko .qhead{color:#7fe0ff}
+.qbar{height:10px;border-radius:999px;background:#3a2a4d;border:2px solid #2a0a06;overflow:hidden;margin-bottom:10px}
+.qbar i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#ffeb3b,#ff8a00);transition:width .08s linear}
+.qtxt{font-family:"DFPZongYiW9-B5","DFZongYiW9-B5","GenYoGothic TW TTF Heavy","Microsoft JhengHei",sans-serif;font-size:27px;line-height:1.3;margin:6px 0 14px;color:#fff;text-shadow:0 2px 3px #000;min-height:40px}
+.qopts{display:flex;flex-direction:column;gap:12px}
+.qopt{
+  font-family:"DFPZongYiW9-B5","DFZongYiW9-B5","GenYoGothic TW TTF Heavy","Microsoft JhengHei",sans-serif;
+  font-size:26px;
+  padding:14px 16px;
+  border:4px solid #2a0a06;
+  border-radius:16px;
+  color:#fff;
+  cursor:pointer;
+  box-shadow:0 5px 0 #2a0a06;
+  text-shadow:0 2px 2px #000;
+  pointer-events:auto;
+}
+.qopt:active{transform:translateY(3px);box-shadow:0 2px 0 #2a0a06}
+.qopt.o0{background:linear-gradient(180deg,#42a5f5,#1565c0)}
+.qopt.o1{background:linear-gradient(180deg,#ff7043,#d84315)}
+.qopt.ok{background:linear-gradient(180deg,#66bb6a,#2e7d32)!important;border-color:#b9f6ca}
+.qopt.ng{background:linear-gradient(180deg,#ef5350,#b71c1c)!important;opacity:.75}
+.qres{font-family:"DFPZongYiW9-B5","DFZongYiW9-B5","GenYoGothic TW TTF Heavy","Microsoft JhengHei",sans-serif;font-size:26px;margin-top:10px;min-height:32px;text-shadow:0 2px 3px #000}
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="cv" width="540" height="960"></canvas>
+  <div id="ctl">
+    <!-- 1P 純大按鈕區（單人模式與雙人左側共用） -->
+    <div class="pad" id="pad0">
+      <div class="rb b-left" data-p="0" data-k="left">◀<br>左移</div>
+      <div class="rb b-right" data-p="0" data-k="right">▶<br>右移</div>
+      <div class="rb b-dash" data-p="0" data-k="up">⚡ 衝刺</div>
+      <div class="rb b-sp" id="bSp0" data-p="0" data-k="sp">★ 絕招<small id="spPct0">0%</small></div>
+      <div class="rb b-atk" data-p="0" data-k="atk">💥 打擊</div>
+      <div class="qbox" id="quiz0">
+        <div class="qhead" id="qHead0"></div>
+        <div class="qbar"><i id="qBar0"></i></div>
+        <div class="qtxt" id="qTxt0"></div>
+        <div class="qopts">
+          <button class="qopt o0" id="qOpt0_0" data-p="0" data-o="0"></button>
+          <button class="qopt o1" id="qOpt0_1" data-p="0" data-o="1"></button>
+        </div>
+        <div class="qres" id="qRes0"></div>
+      </div>
+    </div>
+    <!-- 2P 純大按鈕區（雙人模式右側顯示） -->
+    <div class="pad" id="pad1">
+      <div class="rb b-left" data-p="1" data-k="left">◀<br>左移</div>
+      <div class="rb b-right" data-p="1" data-k="right">▶<br>右移</div>
+      <div class="rb b-dash" data-p="1" data-k="up">⚡ 衝刺</div>
+      <div class="rb b-sp" id="bSp1" data-p="1" data-k="sp">★ 絕招<small id="spPct1">0%</small></div>
+      <div class="rb b-atk" data-p="1" data-k="atk">💥 打擊</div>
+      <div class="qbox" id="quiz1">
+        <div class="qhead" id="qHead1"></div>
+        <div class="qbar"><i id="qBar1"></i></div>
+        <div class="qtxt" id="qTxt1"></div>
+        <div class="qopts">
+          <button class="qopt o0" id="qOpt1_0" data-p="1" data-o="0"></button>
+          <button class="qopt o1" id="qOpt1_1" data-p="1" data-o="1"></button>
+        </div>
+        <div class="qres" id="qRes1"></div>
+      </div>
+    </div>
+    <div id="tops"><div id="bMute">🔊</div><div id="bPause">❚❚</div></div>
+  </div>
+
+  <div id="title" class="scr on">
+    <div class="school-badge">🌻 東勢國小・五年乙班</div>
+    <h1>
+      <span class="o"><span class="r1">向日葵班</span><br><span class="row2">大亂鬥</span></span>
+      <span class="w"><span class="r1">向日葵班</span><br><span class="row2">大亂鬥</span></span>
+      <span class="f"><span class="r1">向日葵班</span><br><span class="row2">大亂鬥</span></span>
+      <span class="spark" style="left:-24px;top:-10px">✦</span>
+      <span class="spark" style="right:-28px;top:92px;animation-delay:.4s">✦</span>
+      <span class="spark" style="left:28px;bottom:-14px;font-size:30px;animation-delay:.8s">✦</span>
+    </h1>
+    <div class="sub">繞東勢國小操場跑三圈！<br>單人闖關或教室大屏雙人一起玩！</div>
+    <div class="title-btns">
+      <button class="btn" id="bStart1P">🏃 單人挑戰</button>
+      <button class="btn p" id="bStart2PVs">⚔️ 雙人大屏・對戰模式<small>兩人可在跑道上互打搶第一！</small></button>
+      <button class="btn g" id="bStart2PCoop">🤝 雙人大屏・合作競速<small>只打怪物不互傷，一起比名次與分數！</small></button>
+    </div>
+    <div class="keys">
+      大屏觸控：左移・右移・衝刺・打擊・絕招（支援雙人同時多指操作）<br>
+      電腦雙人：1P 用 WASD＋F打擊＋G絕招｜2P 用 方向鍵＋J打擊＋K絕招
+    </div>
+  </div>
+
+  <div id="select" class="scr">
+    <h2 id="selTitle" class="pop big">向日葵戰隊出動！</h2>
+    <div id="modeBar">
+      <button class="mode-btn on" id="mPvp">⚔️ 對戰模式（可互打）</button>
+      <button class="mode-btn" id="mCoop">🤝 合作競速（只打怪物比分）</button>
+    </div>
+    <div id="quizBar">
+      <button class="q-btn on" id="qMath">📐 數學面積問答</button>
+      <button class="q-btn" id="qChi" style="display:none">📖 國語問答</button>
+      <button class="q-btn" id="qAll" style="display:none">🌈 國數綜合</button>
+      <button class="q-btn off" id="qOff">🚫 關閉問答</button>
+    </div>
+    <div id="selPanels">
+      <div class="sel-panel" id="selP0">
+        <div class="p-badge p1" id="badge0" style="display:none">1P 選手</div>
+        <div class="cards" id="cards0"></div>
+      </div>
+      <div class="sel-panel" id="selP1" style="display:none">
+        <div class="p-badge p2">2P 選手</div>
+        <div class="cards" id="cards1"></div>
+      </div>
+    </div>
+    <div style="margin-top:14px">
+      <button class="btn" id="bGo">衝上跑道！</button>
+      <button class="btn b" id="bBackTitle">回主畫面</button>
+    </div>
+  </div>
+
+  <div id="pause" class="scr">
+    <h2 class="pop big" style="font-size:56px;margin:0 0 20px;display:inline-block">休息一下</h2>
+    <button class="btn g" id="bResume">繼續跑</button>
+    <button class="btn b" id="bQuit">換選手</button>
+    <button class="btn o" id="bHome">回主畫面</button>
+  </div>
+
+  <div id="result" class="scr">
+    <h2 id="resT" class="pop big">抵達終點！</h2>
+    <div id="resBody"></div>
+    <div>
+      <button class="btn g" id="bAgain">再跑三圈</button>
+      <button class="btn b" id="bSel">換選手</button>
+      <button class="btn o" id="bResHome">回主畫面</button>
+    </div>
+  </div>
+
+  <div id="load"><div>向日葵班集結中 <span id="ldPct">0%</span></div><div id="ldBar"><i id="ldFill"></i></div><div id="ldTip">正在載入東勢國小操場與角色素材…</div><button class="btn b" id="ldRetry" style="display:none">重新整理</button></div>
+</div>
+<script src="atlas.js?v=20261210-tsps17"></script>
+<script src="questions.js?v=20261210-tsps17"></script>
+<script src="game.js?v=20261210-tsps17"></script>
+</body>
+</html>
